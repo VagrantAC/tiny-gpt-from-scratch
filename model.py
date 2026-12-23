@@ -202,8 +202,15 @@ def naive_softmax_1d(logits):
     total = sum_all(arr)
     return arr / total
 
-# Step 31 - softmax_overflow_demo (not yet solved)
-# TODO: implement
+# Step 31 - softmax_overflow_demo
+def softmax_overflow_demo(large_value):
+    """Show that naive exp overflows on a large logit.
+
+    Return {'naive_exp': float, 'overflowed': bool}.
+    """
+    val = float(array_exp(large_value))
+    is_overflow = bool(np.isinf(val))
+    return {'naive_exp': val, 'overflowed': is_overflow}
 
 # Step 32 - stable_softmax_1d (not yet solved)
 # TODO: implement
