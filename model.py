@@ -212,8 +212,16 @@ def softmax_overflow_demo(large_value):
     is_overflow = bool(np.isinf(val))
     return {'naive_exp': val, 'overflowed': is_overflow}
 
-# Step 32 - stable_softmax_1d (not yet solved)
-# TODO: implement
+# Step 32 - stable_softmax_1d
+import numpy as np
+
+def stable_softmax_1d(logits):
+    """Numerically stable softmax over a 1D logits vector."""
+    c = max_along_axis(logits, axis=0)
+    logits -= c
+    exp_arr = array_exp(logits)
+    sum_arr = sum_all(exp_arr)
+    return exp_arr / sum_arr
 
 # Step 33 - stable_softmax_2d_rowwise (not yet solved)
 # TODO: implement
