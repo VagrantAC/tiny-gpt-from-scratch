@@ -337,8 +337,12 @@ def vectorize_counts_add_at(vocab_size, data):
     n_matrix = allocate_count_matrix(vocab_size)
     return loop_fill_counts(n_matrix, data)
 
-# Step 48 - add_one_smoothing (not yet solved)
-# TODO: implement
+# Step 48 - add_one_smoothing
+import numpy as np
+
+def add_one_smoothing(n_matrix):
+    """Return n_matrix with every entry incremented by 1 (Laplace smoothing)."""
+    return n_matrix + 1
 
 # Step 49 - row_sums_of_counts (not yet solved)
 # TODO: implement
