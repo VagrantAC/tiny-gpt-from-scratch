@@ -314,8 +314,20 @@ def allocate_count_matrix(vocab_size):
     """Allocate a (V, V) integer zero matrix for bigram counts."""
     return np.zeros((vocab_size, vocab_size), dtype=int)
 
-# Step 46 - loop_fill_counts (not yet solved)
-# TODO: implement
+# Step 46 - loop_fill_counts
+import numpy as np
+
+def loop_fill_counts(n_matrix, data):
+    """Increment n_matrix[curr, next] for every consecutive pair in data."""
+    matrix_len = len(n_matrix)
+    for i in range(matrix_len):
+        for j in range(matrix_len):
+            cnt = 0
+            for t in range(len(data)-1):
+                cnt += 1 if (data[t] == i and data[t+1] == j) else 0
+            n_matrix[i][j] += cnt
+
+    return n_matrix
 
 # Step 47 - vectorize_counts_add_at (not yet solved)
 # TODO: implement
