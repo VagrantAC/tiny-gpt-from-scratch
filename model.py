@@ -362,8 +362,18 @@ def sample_next_token(p_matrix, current_id, rng):
     next_id = rng.choice(len(probs), p=probs)
     return int(next_id)
 
-# Step 52 - generate_sequence (not yet solved)
-# TODO: implement
+# Step 52 - generate_sequence
+def generate_sequence(p_matrix, start_id, length, rng):
+    """Autoregressively sample `length` token ids from a bigram matrix, starting with `start_id`."""
+    if length <= 0:
+        return np.array([], dtype=int)
+
+    res = [start_id]
+    current_id = start_id
+    for _ in range(length-1):
+        current_id = sample_next_token(p_matrix, current_id, rng)
+        res.append(current_id)
+    return np.array(res)
 
 # Step 53 - decode_generated_sequence (not yet solved)
 # TODO: implement
